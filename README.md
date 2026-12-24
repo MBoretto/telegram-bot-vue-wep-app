@@ -31,6 +31,8 @@ After doing that, change accordingly the Web App link in the `web-app-launcher.p
 
 ## Clone and build the project
 
+Requires Node.js 20.19+ or 22.12+ (Node.js 26 LTS recommended).
+
     git clone https://github.com/MBoretto/telegram-bot-vue-wep-app.git
     cd telegram-bot-vue-wep-app/
     npm install
