@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
       - name: Detect package manager
         id: detect-package-manager
         run: |
@@ -40,12 +40,12 @@ jobs:
             exit 1
           fi
       - name: Setup Node
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v7
         with:
-          node-version: "16"
+          node-version-file: ".nvmrc"
           cache: ${{ steps.detect-package-manager.outputs.manager }}
 #       - name: Setup Pages
-#         uses: actions/configure-pages@v2
+#         uses: actions/configure-pages@v6
 #         with:
 #           # Automatically inject router.base in your Nuxt configuration file and set
 #           # target to static (https://nuxtjs.org/docs/configuration-glossary/configuration-target/).
@@ -53,7 +53,7 @@ jobs:
 #           # You may remove this line if you want to manage the configuration yourself.
 #           static_site_generator: nuxt
 #       - name: Restore cache
-#         uses: actions/cache@v3
+#         uses: actions/cache@v6
 #         with:
 #           path: |
 #             dist
@@ -66,7 +66,7 @@ jobs:
       - name: Static HTML export with Vuejs
         run: ${{ steps.detect-package-manager.outputs.manager }} run build -- --base=/${{ github.event.repository.name }}/
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v1
+        uses: actions/upload-pages-artifact@v5
         with:
           path: ./dist
 
@@ -80,4 +80,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v1
+        uses: actions/deploy-pages@v5
