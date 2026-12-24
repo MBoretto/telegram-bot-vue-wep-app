@@ -1,0 +1,256 @@
+:root {
+  color-scheme: light dark;
+  --app-bg: var(--tg-theme-bg-color, #ffffff);
+  --app-text: var(--tg-theme-text-color, #111111);
+  --app-hint: var(--tg-theme-hint-color, #6d7883);
+  --app-link: var(--tg-theme-link-color, #2481cc);
+  --app-button: var(--tg-theme-button-color, #2481cc);
+  --app-button-text: var(--tg-theme-button-text-color, #ffffff);
+  --app-secondary: var(--tg-theme-secondary-bg-color, #f1f1f1);
+  --app-section: var(--tg-theme-section-bg-color, var(--app-secondary));
+  --app-separator: var(--tg-theme-section-separator-color, rgba(0, 0, 0, 0.08));
+  --app-destructive: var(--tg-theme-destructive-text-color, #d14b4b);
+  --safe-top: var(--tg-content-safe-area-inset-top, var(--tg-safe-area-inset-top, env(safe-area-inset-top, 0px)));
+  --safe-right: var(--tg-content-safe-area-inset-right, var(--tg-safe-area-inset-right, env(safe-area-inset-right, 0px)));
+  --safe-bottom: var(--tg-content-safe-area-inset-bottom, var(--tg-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
+  --safe-left: var(--tg-content-safe-area-inset-left, var(--tg-safe-area-inset-left, env(safe-area-inset-left, 0px)));
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--app-bg);
+  color: var(--app-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+  min-height: var(--tg-viewport-stable-height, 100vh);
+}
+
+a {
+  color: var(--app-link);
+}
+
+.app-shell {
+  max-width: 760px;
+  margin: 0 auto;
+  padding:
+    calc(16px + var(--safe-top))
+    calc(16px + var(--safe-right))
+    calc(32px + var(--safe-bottom))
+    calc(16px + var(--safe-left));
+}
+
+.hero,
+.card {
+  background: var(--app-section);
+  border: 1px solid var(--app-separator);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.hero h1,
+.card h2,
+.card h3 {
+  margin: 0 0 8px;
+}
+
+.eyebrow,
+.muted,
+.note,
+dt {
+  color: var(--app-hint);
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 12px;
+  margin: 0 0 8px;
+}
+
+.section-nav,
+.actions,
+.capability-grid,
+.theme-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.section-nav a,
+.badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 6px 10px;
+  background: var(--app-bg);
+  text-decoration: none;
+  color: var(--app-text);
+  font-size: 13px;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.badge {
+  white-space: nowrap;
+  color: var(--app-hint);
+}
+
+.kv {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.kv div {
+  display: grid;
+  grid-template-columns: minmax(120px, 180px) 1fr;
+  gap: 8px;
+}
+
+.kv dt,
+.kv dd {
+  margin: 0;
+}
+
+.kv dd,
+.wrap,
+pre,
+code {
+  overflow-wrap: anywhere;
+}
+
+.stack,
+label {
+  display: grid;
+  gap: 6px;
+}
+
+.stack {
+  margin-bottom: 12px;
+}
+
+input,
+select,
+button {
+  font: inherit;
+}
+
+input,
+select {
+  width: 100%;
+  border: 1px solid var(--app-separator);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: var(--app-bg);
+  color: var(--app-text);
+}
+
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: var(--app-button);
+  color: var(--app-button-text);
+}
+
+button.secondary {
+  background: var(--app-secondary);
+  color: var(--app-text);
+}
+
+button:disabled {
+  opacity: 0.5;
+}
+
+.note {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--app-bg);
+}
+
+.note-ok {
+  border-left: 3px solid #3aa76d;
+}
+
+.note-warn {
+  border-left: 3px solid #d9a441;
+}
+
+.capability-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+}
+
+.capability-grid li,
+.swatch {
+  flex: 1 1 220px;
+  display: grid;
+  gap: 4px;
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--app-bg);
+}
+
+.ok {
+  color: #2f9e62;
+}
+
+.warn {
+  color: var(--app-destructive);
+}
+
+.swatch input[type="color"] {
+  width: 100%;
+  height: 32px;
+  padding: 0;
+}
+
+pre {
+  margin: 0 0 12px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--app-bg);
+  white-space: pre-wrap;
+}
+
+.plain-list,
+.event-log {
+  padding-left: 18px;
+}
+
+.event-log {
+  display: grid;
+  gap: 10px;
+}
+
+.build-footer {
+  margin: 8px 0 0;
+  padding: 8px 4px 0;
+  color: var(--app-hint);
+  font-size: 12px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 560px) {
+  .kv div {
+    grid-template-columns: 1fr;
+  }
+}
