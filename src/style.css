@@ -240,6 +240,15 @@ pre {
   gap: 10px;
 }
 
+.build-footer {
+  margin: 8px 0 0;
+  padding: 8px 4px 0;
+  color: var(--app-hint);
+  font-size: 12px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
 @media (max-width: 560px) {
   .kv div {
     grid-template-columns: 1fr;

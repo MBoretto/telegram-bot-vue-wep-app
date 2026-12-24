@@ -23,6 +23,10 @@
     <SharingSection />
     <DeviceSection />
     <EventsSection />
+
+    <footer class="build-footer">
+      Build: {{ buildSha }} · {{ buildTime }}
+    </footer>
   </div>
 </template>
 
@@ -43,6 +47,9 @@ import EventsSection from './sections/EventsSection.vue'
 
 const miniApp = createMiniApp()
 provide(MINI_APP_KEY, miniApp)
+
+const buildSha = __BUILD_SHA__
+const buildTime = __BUILD_TIME__
 
 const sections = [
   { id: 'runtime', label: 'Runtime' },

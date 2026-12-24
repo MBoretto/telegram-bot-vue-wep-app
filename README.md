@@ -95,6 +95,8 @@ Debug tools from the official docs:
 
 The in-app event log records `onEvent` traffic such as `themeChanged`, `viewportChanged`, button clicks, and fullscreen results.
 
+Each production build also prints a footer in the form `Build: <short-sha> · <timestamp>`. Vite injects the short commit SHA from `VERCEL_GIT_COMMIT_SHA`, Netlify `COMMIT_REF`, `GITHUB_SHA`, or `git rev-parse --short HEAD`, plus the build time. Use that footer to confirm a Telegram Mini App launch has picked up a new deploy.
+
 ## Deploy
 
 The `master` branch can be published with GitHub Pages. In repository settings, set Pages to GitHub Actions. After the workflow runs, update the bot Mini App URL to the Pages address.
@@ -107,3 +109,4 @@ The default Vite build also works on Netlify: build command `npm run build`, pub
 - `src/telegram/storage.js` — Cloud / Device / Secure storage with browser fallbacks
 - `src/composables/createMiniApp.js` — reactive snapshot and event log
 - `src/sections/` — one demo panel per API area
+- `vite.config.js` — injects the build SHA and timestamp shown in the page footer
